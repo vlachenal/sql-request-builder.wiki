@@ -150,7 +150,12 @@ These methods will add clause only when value is valid and take column, [ClauseM
 
 Examples:
 ```java
-// Produces: t.a = ? AND t.a <> ? AND t.a < ? AND t.a <= ? AND t.a > ? AND t.a >= ? AND t.i BETWEEN ? AND ? AND t.j NOT BETWEEN ? AND ? AND t.k LIKE ? AND t.l NOT LIKE ?
+/*
+Produces:
+t.a = ? AND t.a <> ? AND t.a < ? AND t.a <= ? AND t.a > ? 
+AND t.i BETWEEN ? AND ? AND t.j NOT BETWEEN ? AND ? 
+AND t.k LIKE ? AND t.l NOT LIKE ?
+*/
 // Values: [b, c, d, e, f, g, 1, 10, 1, 10, %plip%, %plop%]
 SQL.clauses("t.a", Clauses::equalsTo, "b")
                .and("t.a", Clauses::notEquals, "c")
@@ -165,14 +170,14 @@ SQL.clauses("t.a", Clauses::equalsTo, "b")
 ```
 
 ```java
-// Produces: SELECT t.titi,t.tata FROM toto t WHERE t.a = ?
+// Produces: t.a = ?
 // Values: [b]
 SQL.clauses("t.a", Clauses::equalsTo, "b")
                .and("t.a", Clauses::notEquals, null)
 ```
 
 ```java
-// Produces: SELECT t.titi,t.tata FROM toto t WHERE t.a = ?
+// Produces: t.a = ?
 // Values: [b]
 SQL.clauses("t.a", Clauses::equalsTo, "b")
                .and("t.a", Clauses::notEquals, "")
