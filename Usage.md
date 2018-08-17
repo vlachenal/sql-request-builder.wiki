@@ -123,7 +123,14 @@ The methods are:
 
 Examples:
 ```java
-// Produces: t.a = t.b AND t.a <> t.c AND t.a < t.d AND t.a <= t.e AND t.a > t.f AND t.a >= t.g AND t.a IS NOT NULL AND t.h IS NULL AND EXISTS(SELECT 1 FROM tata a WHERE a.a = t.a) AND NOT EXISTS(SELECT 1 FROM tutu u WHERE u.a = t.a) AND t.i BETWEEN 1 AND 10 AND t.j NOT BETWEEN 1 AND 10 AND t.k LIKE '%tata%' AND t.l NOT LIKE '%titi%' AND NOT (t.m = t.n OR t.o = t.p)
+/*
+Produces:
+t.a = t.b AND t.a <> t.c AND t.a < t.d AND t.a <= t.e AND t.a > t.f AND t.a >= t.g 
+AND t.a IS NOT NULL AND t.h IS NULL
+AND EXISTS(SELECT 1 FROM tata a WHERE a.a = t.a) AND NOT EXISTS(SELECT 1 FROM tutu u WHERE u.a = t.a)
+AND t.i BETWEEN 1 AND 10 AND t.j NOT BETWEEN 1 AND 10
+AND t.k LIKE '%tata%' AND t.l NOT LIKE '%titi%' AND NOT (t.m = t.n OR t.o = t.p)
+*/
 SQL.clauses().field("t.a").equals().field("t.b")
              .and().field("t.a").notEquals().field("t.c")
              .and().field("t.a").lesser().field("t.d")
