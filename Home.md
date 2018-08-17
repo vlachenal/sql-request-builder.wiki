@@ -13,4 +13,4 @@ I will not recommended to use this library for static SQL request. It will induc
 This wiki contains:
 * Library usage
 * Tasks
-* Release notes
+* [Release notes](https://github.com/vlachenal/sql-request-builder/wiki/ReleaseNotes)
