@@ -21,7 +21,22 @@ Object[] values = sql.values();
 ```
 
 ## Initialization
-SELECT queries should be initialized by calling `SQL.select()`. This will return a [SelectBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/SelectBuilder.html) which 
+SELECT queries should be initialized by calling `SQL.select()`. This will return a [SelectBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/SelectBuilder.html).
+
+## SelectBuilder
+The following methods return self object:
+- `distinct` to add DISTINCT instruction
+- `union` to add union with another SQL query
+- `unionAll` to add union (and retrieve duplicate entries) with another SQL query
+- `having` to add HAVING instruction and its clauses
+
+Request can be continued by calling `field` method. This will return a [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html) which can be used to add columns to select.
+
+## FieldsBuilder
+
+## FromBuilder
+
+## ClausesBuilder
 
 # UPDATE queries
 Update queries are not supported for now.
