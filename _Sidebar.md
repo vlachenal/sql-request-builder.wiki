@@ -1,4 +1,5 @@
-### Usage table of contents
+## [Home](https://github.com/vlachenal/sql-request-builder/wiki)
+### [Usage](https://github.com/vlachenal/sql-request-builder/wiki/Usage)
 * [Introduction](https://github.com/vlachenal/sql-request-builder/wiki/Usage#introduction)
 * [SELECT queries](https://github.com/vlachenal/sql-request-builder/wiki/Usage#select-queries)
   * [Initialization](https://github.com/vlachenal/sql-request-builder/wiki/Usage#initialization)
@@ -9,3 +10,5 @@
 * [UPDATE queries](https://github.com/vlachenal/sql-request-builder/wiki/Usage#update-queries)
 * [DELETE queries](https://github.com/vlachenal/sql-request-builder/wiki/Usage#delete-queries)
 * [INSERT queries](https://github.com/vlachenal/sql-request-builder/wiki/Usage#insert-queries)
+### [TODO](https://github.com/vlachenal/sql-request-builder/wiki/TODO)
+### [Release notes](https://github.com/vlachenal/sql-request-builder/wiki/ReleaseNotes)
