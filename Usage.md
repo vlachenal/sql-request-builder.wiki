@@ -44,6 +44,22 @@ SQL.select().distinct().field("*").build().getQuery(); // build method is called
 ```
 
 ## FieldsBuilder
+The following methods return self object:
+- `field` to add a new field with ',' seperation
+- `as` to add alias on field
+- `asc` to add ascending instruction on field (for ORDER BY)
+- `desc` to add descending instruction on field (for ORDER BY)
+
+The following methods return the [SelectBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/SelectBuilder.html) which has instantiate the [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html). These operations are done by the `SelectBuilder`:
+- `union` to add union with another SQL query
+- `unionAll` to add union (and retrieve duplicate entries) with another SQL query
+- `having` to add HAVING instruction and its clauses
+
+The following methods return a new [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html). These operations are done by the [SelectBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/SelectBuilder.html) which has instantiate the [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html):
+- `groupBy` to add GROUP BY instruction
+- `orderBy` to add ORDER BY instruction
+
+The methods `from` create a new [FromBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FromBuilder.html) which will be used to add FROM and JOIN instructions.
 
 ## FromBuilder
 
