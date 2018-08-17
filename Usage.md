@@ -30,7 +30,18 @@ The following methods return self object:
 - `unionAll` to add union (and retrieve duplicate entries) with another SQL query
 - `having` to add HAVING instruction and its clauses
 
+The following methods return a new [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html):
+- `field` to add column to selected fields
+- `groupBy` to add GROUP BY instruction
+- `orderBy` to add ORDER BY instruction
+
 Request can be continued by calling `field` method. This will return a [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html) which can be used to add columns to select.
+
+Examples:
+```java
+// Produces: SELECT DISTINCT *
+SQL.select().distinct().field("*").build().getQuery(); // build method is called from FieldsBuilder which call SelectBuilder
+```
 
 ## FieldsBuilder
 
