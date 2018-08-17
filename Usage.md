@@ -81,12 +81,14 @@ SQL.select().field("a").as("b").field("c").from("T").build().getQuery();
 ## ClausesBuilder
 [ClausesBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ClausesBuilder.html) is a builder which does not interact with other builder.
 
+It is the most important part of this library.
+
 It aims to add clauses only if the value is valid. By default, a value is valid when:
 * value is a `Collection` and is not null or empty
 * value is a `String` and is not null or empty
 * value is not null otherwise
 
-Customer [ValueChecker](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ValueChecker.html) can be used.
+Custom [ValueChecker](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ValueChecker.html) can be used.
 
 Like `SelectBuilder`, [ClausesBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ClausesBuilder.html) should be initialized by calling one of the `SQL.clauses(...)` methods. But `ClausesBuilder` constructors can be used.
 
@@ -145,6 +147,36 @@ These methods will add clause only when value is valid and take column, [ClauseM
 * `or` to add OR clause if value is valid
 
 [Clauses](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/Clauses.html) provides most of [ClauseMaker](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ClauseMaker.html) functions you will need.
+
+Examples:
+```java
+// Produces: t.a = ? AND t.a <> ? AND t.a < ? AND t.a <= ? AND t.a > ? AND t.a >= ? AND t.i BETWEEN ? AND ? AND t.j NOT BETWEEN ? AND ? AND t.k LIKE ? AND t.l NOT LIKE ?
+// Values: [b, c, d, e, f, g, 1, 10, 1, 10, %plip%, %plop%]
+SQL.clauses("t.a", Clauses::equalsTo, "b")
+               .and("t.a", Clauses::notEquals, "c")
+               .and("t.a", Clauses::lesser, "d")
+               .and("t.a", Clauses::lesserEquals, "e")
+               .and("t.a", Clauses::greater, "f")
+               .and("t.a", Clauses::greateEquals, "g")
+               .and("t.i", Clauses::between, 1, 10)
+               .and("t.j", Clauses::notBetween, 1 ,10)
+               .and("t.k", Clauses::like, "%plip%")
+               .and("t.l", Clauses::notLike, "%plop%")
+```
+
+```java
+// Produces: SELECT t.titi,t.tata FROM toto t WHERE t.a = ?
+// Values: [b]
+SQL.clauses("t.a", Clauses::equalsTo, "b")
+               .and("t.a", Clauses::notEquals, null)
+```
+
+```java
+// Produces: SELECT t.titi,t.tata FROM toto t WHERE t.a = ?
+// Values: [b]
+SQL.clauses("t.a", Clauses::equalsTo, "b")
+               .and("t.a", Clauses::notEquals, "")
+```
 
 ## FromBuilder
 The following methods return self object:
