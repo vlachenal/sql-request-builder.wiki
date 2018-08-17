@@ -99,6 +99,32 @@ The following methods return a new [FieldsBuilder](https://vlachenal.github.io/s
 - `groupBy` to add GROUP BY instruction
 - `orderBy` to add ORDER BY instruction
 
+WHERE examples:
+```java
+// Produces: SELECT t.titi,t.tata FROM toto t WHERE t.a = ?
+SQL.select()
+        .field("t.titi")
+        .field("t.tata")
+        .from("toto t")
+        .where(SQL.clauses("t.a", Clauses::equalsTo, "b")
+               .and("t.a", Clauses::notEquals, null)
+            ).build()
+```
+
+```java
+// Produces: SELECT t.titi,t.tata FROM toto t
+SQL.select()
+        .field("t.titi")
+        .field("t.tata")
+        .from("toto t")
+        .where(SQL.clauses("t.a", Clauses::notEquals, null))
+.build();
+```
+
+JOIN examples:
+```java
+```
+
 ## ClausesBuilder
 [ClausesBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ClausesBuilder.html) is a builder which does not interact with other builder.
 
