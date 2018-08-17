@@ -80,6 +80,26 @@ SQL.select().field("a").as("b").field("c").from("T").build().getQuery();
 
 ## FromBuilder
 
+### Methods
+The following methods return self object:
+- `join` or `innerJoin` to add INNER JOIN instruction and its clauses if at least one of them is valid
+- `leftJoin` or `leftOuterJoin` to add LEFT OUTER JOIN instruction and its clauses if at least one of them is valid
+- `rightJoin` or `rightOuterJoin` to add RIGHT OUTER JOIN instruction and its clauses if at least one of them is valid
+- `fullJoin` or `fullOuterJoin` to add FULL OUTER JOIN instruction and its clauses if at least one of them is valid
+- `selfJoin` to add another table instruction
+- `naturalJoin` to add NATURAL JOIN instruction
+- `crossJoin` to add CROSS JOIN instruction
+
+The following methods return the [SelectBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/SelectBuilder.html) which has instantiate the [FromBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FromBuilder.html). These operations are done by the `SelectBuilder`:
+- `union` to add union with another SQL query
+- `unionAll` to add union (and retrieve duplicate entries) with another SQL query
+- `having` to add HAVING instruction and its clauses
+- `done` only return to `SelectBuilder`
+
+The following methods return a new [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html). These operations are done by the [SelectBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/SelectBuilder.html) which has instantiate the [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html):
+- `groupBy` to add GROUP BY instruction
+- `orderBy` to add ORDER BY instruction
+
 ## ClausesBuilder
 
 # UPDATE queries
