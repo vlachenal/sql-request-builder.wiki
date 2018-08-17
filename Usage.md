@@ -78,9 +78,75 @@ Example:
 SQL.select().field("a").as("b").field("c").from("T").build().getQuery();
 ```
 
-## FromBuilder
+## ClausesBuilder
+[ClausesBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ClausesBuilder.html) is a builder which does not interact with other builder.
 
-### Methods
+It aims to add clauses only if the value is valid. By default, a value is valid when:
+* value is a `Collection` and is not null or empty
+* value is a `String` and is not null or empty
+* value is not null otherwise
+
+Customer [ValueChecker](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ValueChecker.html) can be used.
+
+Like `SelectBuilder`, [ClausesBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ClausesBuilder.html) should be initialized by calling one of the `SQL.clauses(...)` methods. But `ClausesBuilder` constructors can be used.
+
+[ClausesBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ClausesBuilder.html) has two ways to be used:
+* methods without check
+* methods with checks
+
+### No check methods
+These methods will only add fields and operators without any check and have no parameters. Value can be set as field but it will be not be added to prepared statement and so will not be protected against SQL injection.
+
+It is recommended to use this method only for column to column operation and IN operator (which can not be used with prepared statement).
+
+The methods are:
+* `field` to add a new field
+* `and` to add AND logical separator
+* `or` to add OR logical separator
+* `equals` to add '=' operator
+* `notEquals` to add '<>' operator
+* `lesser` to add '<' operator
+* `lesserEquals` to add '<=' operator
+* `greater` to add '>' operator
+* `greaterThan` to add '>=' operator
+* `between` to add BETWEEN operator
+* `notBetween` to add NOT BETWEEN operator
+* `isNull` to add IS NULL operator
+* `isNotNull` to add IS NOT NULL operator
+* `like` to add LIKE operator
+* `notLike` to add NOT LIKE operator
+* `exists` to add EXISTS 'operator' (takes a SQL query as parameter)
+* `notExists` to add NOT EXISTS 'operator' (takes a SQL query as parameter)
+* `not` to add NOT 'operator' (takes a SQL clauses as parameter)
+
+Examples:
+```java
+// Produces: t.a = t.b AND t.a <> t.c AND t.a < t.d AND t.a <= t.e AND t.a > t.f AND t.a >= t.g AND t.a IS NOT NULL AND t.h IS NULL AND EXISTS(SELECT 1 FROM tata a WHERE a.a = t.a) AND NOT EXISTS(SELECT 1 FROM tutu u WHERE u.a = t.a) AND t.i BETWEEN 1 AND 10 AND t.j NOT BETWEEN 1 AND 10 AND t.k LIKE '%tata%' AND t.l NOT LIKE '%titi%' AND NOT (t.m = t.n OR t.o = t.p)
+SQL.clauses().field("t.a").equals().field("t.b")
+             .and().field("t.a").notEquals().field("t.c")
+             .and().field("t.a").lesser().field("t.d")
+             .and().field("t.a").lesserEquals().field("t.e")
+             .and().field("t.a").greater().field("t.f")
+             .and().field("t.a").greateEquals().field("t.g")
+             .and().field("t.a").isNotNull()
+             .and().field("t.h").isNull()
+             .and().exists(SQL.select().field("1").from("tata a").where(SQL.clauses().field("a.a").equals().field("t.a")))
+             .and().notExists(SQL.select().field("1").from("tutu u").where(SQL.clauses().field("u.a").equals().field("t.a")))
+             .and().field("t.i").between().field("1").and().field("10")
+             .and().field("t.j").notBetween().field("1").and().field("10")
+             .and().field("t.k").like().field(SQL.formatText("%tata%"))
+             .and().field("t.l").notLike().field(SQL.formatText("%titi%"))
+             .and().not(SQL.clauses().field("t.m").equals().field("t.n").or().field("t.o").equals().field("t.p"))
+```
+
+### Check methods
+These methods will add clause only when value is valid and take column, [ClauseMaker](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ClauseMaker.html), value and, optionally, [ValueChecker](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ValueChecker.html) as parameter.:
+* `and` to add AND clause if value is valid
+* `or` to add OR clause if value is valid
+
+[Clauses](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/Clauses.html) provides most of [ClauseMaker](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/ClauseMaker.html) functions you will need.
+
+## FromBuilder
 The following methods return self object:
 - `join` or `innerJoin` to add INNER JOIN instruction and its clauses if at least one of them is valid
 - `leftJoin` or `leftOuterJoin` to add LEFT OUTER JOIN instruction and its clauses if at least one of them is valid
@@ -99,8 +165,6 @@ The following methods return the [SelectBuilder](https://vlachenal.github.io/sql
 The following methods return a new [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html). These operations are done by the [SelectBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/SelectBuilder.html) which has instantiate the [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html):
 - `groupBy` to add GROUP BY instruction
 - `orderBy` to add ORDER BY instruction
-
-## ClausesBuilder
 
 # UPDATE queries
 Update queries are not supported for now.
