@@ -123,6 +123,14 @@ SQL.select()
 
 JOIN examples:
 ```java
+// Produces: SELECT t.titi,u.tata FROM toto t INNER JOIN tutu u ON t.i = u.a
+SQL.select()
+        .field("t.titi")
+        .field("u.tata")
+        .from("toto t")
+        .innerJoin("tutu u", SQL.clauses().field("t.i").equals().field("u.a"))
+        .leftOuterJoin("tata a", SQL.clauses("a.a", Clauses::equalsTo, null))
+        .build();
 ```
 
 ## ClausesBuilder
