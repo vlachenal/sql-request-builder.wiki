@@ -43,6 +43,16 @@ Examples:
 SQL.select().distinct().field("*").build().getQuery(); // build method is called from FieldsBuilder which call SelectBuilder
 ```
 
+```java
+// Produces: SELECT stored_function1() UNION SELECT stored_function2()
+SQL.select().field("stored_function1()").union(SQL.select().field("stored_function2()"));
+```
+
+```java
+// Produces: SELECT stored_function() GROUP BY plop ORDER BY count
+SQL.select().field("stored_function()").groupBy("col").orderBy("count").build().getQuery();
+```
+
 ## FieldsBuilder
 The following methods return self object:
 - `field` to add a new field with ',' seperation
