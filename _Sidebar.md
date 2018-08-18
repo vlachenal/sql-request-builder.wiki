@@ -1,4 +1,5 @@
 ## [Home](https://github.com/vlachenal/sql-request-builder/wiki)
+### [Installation](https://github.com/vlachenal/sql-request-builder/wiki/Installation)
 ### [Usage](https://github.com/vlachenal/sql-request-builder/wiki/Usage)
 * [Introduction](https://github.com/vlachenal/sql-request-builder/wiki/Usage#introduction)
 * [SELECT queries](https://github.com/vlachenal/sql-request-builder/wiki/Usage#select-queries)
