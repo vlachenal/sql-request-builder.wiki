@@ -8,4 +8,4 @@ The following tasks are remaining:
  - Manage LIMIT/OFFSET
  - Improve Javadoc
  - DELETE and UPDATE queries
- - Publish library
+ - ~~Publish library~~
