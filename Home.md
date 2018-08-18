@@ -11,6 +11,7 @@ Every valid value will be added as prepared statement value to avoid SQL injecti
 I will not recommended to use this library for static SQL request. It will induce overhead compared to static SQL query string.
 
 This wiki contains:
+* [Installation instructions](https://github.com/vlachenal/sql-request-builder/wiki/Installation)
 * [Library usage](https://github.com/vlachenal/sql-request-builder/wiki/Usage)
 * [TODO](https://github.com/vlachenal/sql-request-builder/wiki/TODO)
 * [Release notes](https://github.com/vlachenal/sql-request-builder/wiki/ReleaseNotes)
