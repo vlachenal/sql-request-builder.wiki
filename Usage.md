@@ -29,6 +29,8 @@ The following methods return self object:
 - `union` to add union with another SQL query
 - `unionAll` to add union (and retrieve duplicate entries) with another SQL query
 - `having` to add HAVING instruction and its clauses
+- `offset` to add OFFSET n ROWS
+- `fetch` to add FETCH FIRST n ROWS ONLY
 
 The following methods return a new [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html):
 - `field` to add column to selected fields
@@ -64,6 +66,8 @@ The following methods return the [SelectBuilder](https://vlachenal.github.io/sql
 - `union` to add union with another SQL query
 - `unionAll` to add union (and retrieve duplicate entries) with another SQL query
 - `having` to add HAVING instruction and its clauses
+- `offset` to add OFFSET n ROWS
+- `fetch` to add FETCH FIRST n ROWS ONLY
 - `done` only return to `SelectBuilder`
 
 The following methods return a new [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html). These operations are done by the [SelectBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/SelectBuilder.html) which has instantiate the [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html):
@@ -92,6 +96,8 @@ The following methods return the [SelectBuilder](https://vlachenal.github.io/sql
 - `union` to add union with another SQL query
 - `unionAll` to add union (and retrieve duplicate entries) with another SQL query
 - `having` to add HAVING instruction and its clauses
+- `offset` to add OFFSET n ROWS
+- `fetch` to add FETCH FIRST n ROWS ONLY
 - `done` only return to `SelectBuilder`
 - `where` to add WHERE and its clauses if at least one of them is valid
 
@@ -175,6 +181,10 @@ The methods are:
 * `exists` to add EXISTS 'operator' (takes a SQL query as parameter)
 * `notExists` to add NOT EXISTS 'operator' (takes a SQL query as parameter)
 * `not` to add NOT 'operator' (takes a SQL clauses as parameter)
+* `between` to add BETWEEN 'operator' which takes two parameters
+* `notBetween` to add BETWEEN 'operator' which takes two parameters
+* `in` to add add IN 'operation' which can take either string pattern or SQL query
+* `notIn` to add add IN 'operation' which can take either string pattern or SQL query
 
 Examples:
 ```java
