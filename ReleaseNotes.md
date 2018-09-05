@@ -1,3 +1,7 @@
+# Version 0.3
+* Fix `unionAll` (thanks to Travis CI and CodeClimate)
+* Manage clauses into parentheses
+
 # Version 0.2
 * Add `BETWEEN` and `NOT BETWEEN` clause
 * Add `IN` and `NOT IN` clause including value list and subquery
