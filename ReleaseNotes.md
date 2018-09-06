@@ -1,3 +1,6 @@
+Version 0.4
+* Fix clauses in parentheses when there is no clauses before
+
 # Version 0.3
 * Fix `unionAll` (thanks to Travis CI and CodeClimate)
 * Manage clauses into parentheses
