@@ -1,4 +1,4 @@
-Version 0.4
+# Version 0.4
 * Fix clauses in parentheses when there is no clauses before
 
 # Version 0.3
