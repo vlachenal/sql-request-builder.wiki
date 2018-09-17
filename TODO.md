@@ -8,5 +8,5 @@ The following tasks are remaining:
  - ~~Manage LIMIT/OFFSET~~ use SQL:2008 `OFFSET m ROWS FETCH FIRST n ROWS ONLY`
  - Window function
  - ~~Improve Javadoc~~
- - DELETE and UPDATE queries
+ - ~~DELETE and UPDATE queries~~
  - ~~Publish library~~
