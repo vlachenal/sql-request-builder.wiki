@@ -256,10 +256,46 @@ SQL.clauses("t.a", Clauses::equalsTo, "b")
 ```
 
 # UPDATE queries
-Update queries are not supported for now.
+As for SELECT queries, public constructors are available but you should use [SQL](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/SQL.html) static methods.
+
+## Initialization
+UPDATE queries should be initialized by calling `SQL.update(table)`. This will return a [UpdateBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/UpdateBuilder.html).
+
+## UpdateBuilder
+The following methods return self object:
+* `field` to set value to a column
+* `where` to set clauses which uses [ClausesBuilder](https://github.com/vlachenal/sql-request-builder/wiki/Usage#clausesbuilder)
+
+Examples:
+```java
+// Produces: UPDATE Heroes SET last_name = ? WHERE first_name = ? AND last_name = ?
+// Values: [Croft, Lara, Craft]
+SQL.update("Heroes")
+        .field("last_name", "Croft")
+        .where(SQL.clauses("first_name", Clauses::equalsTo, "Lara")
+               .and("last_name", Clauses::equalsTo, "Craft"))
+        .build();
+```
 
 # DELETE queries
-Delete queries are not supported for now.
+As for SELECT queries, public constructors are available but you should use [SQL](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/SQL.html) static methods.
+
+## Initialization
+DELETE queries should be initialized by calling `SQL.delete(table)`. This will return a [DeleteBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/DeleteBuilder.html).
+
+## DeleteBuilder
+The following methods return self object:
+* `where` to set clauses which uses [ClausesBuilder](https://github.com/vlachenal/sql-request-builder/wiki/Usage#clausesbuilder)
+
+Examples:
+```java
+// Produces: DELETE FROM Heroes WHERE first_name = ? AND last_name LIKE ?
+// Values: [Lara, Cr%ft]
+SQL.delete("Heroes")
+        .where(SQL.clauses("first_name", Clauses::equalsTo, "Lara")
+               .and("last_name", Clauses::like, "Cr%ft"))
+        .build();
+```
 
 # INSERT queries
 Insert queries are not (and maybe will never be) supported.
