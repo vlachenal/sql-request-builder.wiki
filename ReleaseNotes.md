@@ -1,3 +1,7 @@
+# Version 0.5
+* Add UPDATE query builder
+* Add DELETE query builder
+
 # Version 0.4
 * Fix clauses in parentheses when there is no clauses before
 
