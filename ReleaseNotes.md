@@ -1,3 +1,6 @@
+# Version 0.6
+* Fix typo: `Clauses::greateEquals` to `Clauses::greaterEquals`
+
 # Version 0.5
 * Add UPDATE query builder
 * Add DELETE query builder
