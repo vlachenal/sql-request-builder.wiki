@@ -1,5 +1,5 @@
 # Version 0.7
-* Add methods and constructors to manage no left operand (column) "operators" (like EXISTS and NOT EXISTS)
+* Add methods and constructors to manage optional no left operand (column) "operators" (like EXISTS and NOT EXISTS)
 
 # Version 0.6
 * Fix typo: `Clauses::greateEquals` to `Clauses::greaterEquals`
