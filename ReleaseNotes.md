@@ -1,3 +1,6 @@
+# Version 0.8
+* Add clauses provider feature (documentation will be come soon)
+
 # Version 0.7
 * Add methods and constructors to manage optional no left operand (column) "operators" (like EXISTS and NOT EXISTS)
 
