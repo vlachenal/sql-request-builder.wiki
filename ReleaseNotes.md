@@ -1,3 +1,7 @@
+# Version 0.9
+* Fix typo:  `ClausesBuilder::greateEquals` to `ClausesBuilder::greaterEquals`
+* Fix Javadoc typo
+
 # Version 0.8
 * Add clauses provider feature (documentation will be come soon)
 
