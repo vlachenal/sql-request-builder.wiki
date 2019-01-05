@@ -31,6 +31,8 @@ The following methods return self object:
 - `having` to add HAVING instruction and its clauses
 - `offset` to add OFFSET n ROWS
 - `fetch` to add FETCH FIRST n ROWS ONLY
+- `windowByRowNumber` to modify current SQL query to apply SQL:2003 window function using `row_number()`
+- `windowByRank` to modify current SQL query to apply SQL:2003 window function using `rank()`
 
 The following methods return a new [FieldsBuilder](https://vlachenal.github.io/sql-request-builder/com/github/vlachenal/sql/FieldsBuilder.html):
 - `field` to add column to selected fields
