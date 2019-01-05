@@ -6,7 +6,7 @@ The following tasks are remaining:
 - [x] Wiki
 - [x] Manage optional join (for the ones which has to be followed by clauses)
 - [x] Manage LIMIT/OFFSET: use SQL:2008 `OFFSET m ROWS FETCH FIRST n ROWS ONLY`
-- [ ] Window function
+- [x] Window function
 - [x] Improve Javadoc
 - [x] DELETE and UPDATE queries
 - [x] Publish library
