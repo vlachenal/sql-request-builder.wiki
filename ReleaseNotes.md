@@ -1,3 +1,6 @@
+# Version 0.10
+* Add window functions support
+
 # Version 0.9
 * Fix typo:  `ClausesBuilder::greateEquals` to `ClausesBuilder::greaterEquals`
 * Fix Javadoc typo
