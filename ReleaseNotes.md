@@ -1,3 +1,6 @@
+# Version 0.11
+* Add support for Java 8 Optional type in clauses and fields in update queries
+
 # Version 0.10
 * Add window functions support
 
