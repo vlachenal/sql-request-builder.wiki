@@ -20,4 +20,4 @@ If you are using Gradle, you can add the following dependency:
 compile "com.github.vlachenal:sql-request-builder:0.10"
 ```
 
-Otherwise, you can clone this repository and build library using `jar` task.
+Otherwise, you can clone this repository and build library using `jar` task or retrieve it directly from Maven central repository.
