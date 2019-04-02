@@ -1,7 +1,7 @@
 # Requirements
 sql-request-builder is a standalone library. The only requirement is Java 1.8+.
 
-Build and unit tests are automatically executed with Oracle JDK 1.8 and OpenJDK 10.
+Build and unit tests are automatically executed with Oracle JDK 1.8 and OpenJDK 11.
 
 # Installation
 sql-request-builder library is published on Maven Central.
