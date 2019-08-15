@@ -1,3 +1,9 @@
+# Version 0.12
+* Add copy constructor to `ClausesBuilder` (and method to instanciate it in `SQL` utility class). See [Issue #1](https://github.com/vlachenal/sql-request-builder/issues/1)
+* Fix UNION and UNION ALL prepared statement values propagation. See [Issue #3](https://github.com/vlachenal/sql-request-builder/issues/3)
+* Add MySQL, PostgreSQL and SQLite3 LIMIT/OFFSET syntax
+* Add FETCH NEXT n ROWS ONLY
+
 # Version 0.11
 * Add support for Java 8 Optional type in clauses and fields in update queries
 
