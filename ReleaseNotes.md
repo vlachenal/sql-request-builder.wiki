@@ -1,3 +1,6 @@
+# Version 0.13
+* Add <operator> any and <operator> all SQL functions. See [Issue #4](https://github.com/vlachenal/sql-request-builder/issues/4)
+
 # Version 0.12
 * Add copy constructor to `ClausesBuilder` (and method to instanciate it in `SQL` utility class). See [Issue #1](https://github.com/vlachenal/sql-request-builder/issues/1)
 * Fix UNION and UNION ALL prepared statement values propagation. See [Issue #3](https://github.com/vlachenal/sql-request-builder/issues/3)
